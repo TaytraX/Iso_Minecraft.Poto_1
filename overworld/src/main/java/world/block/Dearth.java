@@ -2,7 +2,7 @@ package world.block;
 
 import world.chunk.LocalBlockCoord;
 
-public class Dearth extends Block {
+public final class Dearth extends Block {
     private final LocalBlockCoord position;
 
     public Dearth(LocalBlockCoord position) {

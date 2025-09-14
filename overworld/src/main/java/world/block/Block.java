@@ -5,10 +5,8 @@ import world.chunk.LocalBlockCoord;
 
 public abstract class Block {
     protected final MeshCube block;
-    protected final LocalBlockCoord position;
 
-    protected Block(LocalBlockCoord position) {
-        this.position = position;
+    public Block(LocalBlockCoord position) {
         block = new MeshCube(position, new Vector3f(1, 1, 1));
     }
 

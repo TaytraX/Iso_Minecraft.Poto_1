@@ -4,8 +4,8 @@ import game.render.Camera;
 import game.render.loader.Shader;
 import game.render.loader.Texture;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 import systeme.exception.ShaderCompilationException;
-import world.chunk.LocalBlockCoord;
 import world.WorldManager;
 
 import java.nio.FloatBuffer;
@@ -128,10 +128,10 @@ public class WorldRender implements GameRenderable {
         shader.getUniforms().setMatrix4f("u_projectionMatrix", camera.getProjection());
 
         // Parcourir tous les chunks chargés
-        worldManager.getLoadedChunk().forEach((chunkPos, chunk) -> chunk.getBlocks().forEach((LocalBlockCoord, Block) -> {
+        worldManager.getLoadedChunk().forEach((chunkPos, chunk) -> chunk.forEach((LocalBlockCoord, Block) -> {
 
             // Obtenir la position mondiale du bloc
-            LocalBlockCoord worldPos = Block.getPosition();
+            Vector3f worldPos = worldManager.getWorldPosition(chunkPos, LocalBlockCoord);
 
             // Matrice de transformation pour positionner le bloc
             Matrix4f modelMatrix = new Matrix4f();

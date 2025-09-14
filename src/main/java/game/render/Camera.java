@@ -1,6 +1,7 @@
 package game.render;
 
 import org.joml.Matrix4f;
+import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.lwjgl.BufferUtils;
 import window.Window;
@@ -62,7 +63,7 @@ public class Camera {
         projection.get(matrixBufferProjection);
 
         cameraFront = new Vector3f(0.0f, 0.0f, -2.0f);
-        cameraPos = new WorldCoord(new Vector3f(0));
+        cameraPos = new WorldCoord(0.0, 0.0, 5.0);
         cameraUp = new Vector3f(0.0f, 1.0f, 0.0f);
     }
 
@@ -84,23 +85,15 @@ public class Camera {
 
     private void applyMouvement(Camera_Movement mouvement) {
         float velocity = SPEED * deltaTime;
-        Vector3f movement = new Vector3f();
-
-        // Vecteurs adaptés à la vue isométrique (angle 45° Y)
-        Vector3f isoForward = new Vector3f(-1, 0, -1).normalize();  // vers le "haut" de l'écran
-        Vector3f isoRight = new Vector3f(1, 0, -1).normalize();     // vers la "droite" de l'écran
-        Vector3f isoUp = new Vector3f(0, 1, 0);                     // vers le haut
 
         switch (mouvement) {
-            case FORWARD -> movement.add(new Vector3f(isoForward).mul(velocity));
-            case BACKWARD -> movement.sub(new Vector3f(isoForward).mul(velocity));
-            case LEFT -> movement.sub(new Vector3f(isoRight).mul(velocity));
-            case RIGHT -> movement.add(new Vector3f(isoRight).mul(velocity));
-            case UP -> movement.add(new Vector3f(isoUp).mul(velocity));
-            case DOWN -> movement.sub(new Vector3f(isoUp).mul(velocity));
+            case FORWARD -> cameraPos.z += velocity;
+            case BACKWARD -> cameraPos.z -= velocity;
+            case LEFT -> cameraPos.x -= velocity;
+            case RIGHT -> cameraPos.x += velocity;
+            case UP -> cameraPos.y += velocity;
+            case DOWN -> cameraPos.y -= velocity;
         }
-
-        cameraPos.coord.add(movement);
     }
 
     /**
@@ -124,9 +117,9 @@ public class Camera {
         view.rotateY((float) Math.toRadians(45));
 
         // Optionnel : échelle pour ajuster la taille
-        view.scale(1.5f, 2.3f, 1.5f);
+        view.scale(0.75f, 1.15f, 0.75f);
 
-        view.translate(new Vector3f(cameraPos.coord).negate());
+        view.translate(new Vector3f(cameraPos).negate());
 
         matrixBufferView.clear();
         view.get(matrixBufferView);
