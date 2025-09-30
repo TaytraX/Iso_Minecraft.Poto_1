@@ -1,8 +1,9 @@
-package game.render.renderers;
+package game.render.renderers.world;
 
 import game.render.Camera;
 import game.render.loader.Shader;
 import game.render.loader.Texture;
+import game.render.renderers.GameRenderable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import systeme.exception.ShaderCompilationException;
@@ -128,14 +129,14 @@ public class WorldRender implements GameRenderable {
         shader.getUniforms().setMatrix4f("u_projectionMatrix", camera.getProjection());
 
         // Parcourir tous les chunks chargés
-        worldManager.getLoadedChunk().forEach((chunkPos, chunk) -> chunk.forEach((LocalBlockCoord, Block) -> {
+        worldManager.forEach((chunkPos, chunk) -> chunk.forEach((LocalBlockCoord, Block) -> {
 
             // Obtenir la position mondiale du bloc
             Vector3f worldPos = worldManager.getWorldPosition(chunkPos, LocalBlockCoord);
 
             // Matrice de transformation pour positionner le bloc
             Matrix4f modelMatrix = new Matrix4f();
-            modelMatrix.translate(worldPos.x(), worldPos.y(), worldPos.z());
+            modelMatrix.translate(worldPos.x(), worldPos.y(), worldPos.z()).scale(Block.getType().getSize());
 
             shader.getUniforms().setMatrix4f("u_modelMatrix", modelMatrix);
 

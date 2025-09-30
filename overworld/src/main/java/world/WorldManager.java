@@ -8,8 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import static world.chunk.LocalBlockCoord.CHUNK_SIZE;
 
-public class WorldManager {
-    public static ConcurrentHashMap<ChunkCoord, Chunk> chunks = new ConcurrentHashMap<>();
+public class WorldManager extends ConcurrentHashMap<ChunkCoord, Chunk>{
 
     public WorldManager() {
         generateChunk();
@@ -22,17 +21,13 @@ public class WorldManager {
         addChunk(1, 0, 0);
     }
 
-    public ConcurrentHashMap<ChunkCoord, Chunk> getLoadedChunk() {
-        return chunks;
-    }
-
     public Chunk getChunk(int localX, int localY, int localZ) {
-        return chunks.get(new ChunkCoord(localX, localY, localZ));
+        return get(new ChunkCoord(localX, localY, localZ));
     }
 
     public void addChunk(int x, int y, int z) {
         ChunkCoord coord = new ChunkCoord(x, y, z);
-        chunks.put(coord, new Chunk(coord));
+        put(coord, new Chunk(coord));
     }
 
     public Vector3f getWorldPosition(ChunkCoord position, LocalBlockCoord localPos) {

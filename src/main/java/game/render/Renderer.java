@@ -1,6 +1,6 @@
 package game.render;
 
-import game.render.renderers.WorldRender;
+import game.render.renderers.world.WorldRender;
 import window.Window;
 
 import static org.lwjgl.glfw.GLFW.glfwGetTime;
